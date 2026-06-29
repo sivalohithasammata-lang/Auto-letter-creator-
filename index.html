@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Auto Letter Creator</title>
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#f2f2f2;
+    display:flex;
+    justify-content:center;
+    padding:20px;
+}
+.container{
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    width:500px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+input,textarea{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+}
+button{
+    padding:10px 20px;
+    background:#007BFF;
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+}
+#output{
+    margin-top:20px;
+    white-space:pre-wrap;
+    background:#f8f8f8;
+    padding:15px;
+    border-radius:5px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Auto Letter Creator</h2>
+
+<input type="text" id="name" placeholder="Your Name">
+<input type="text" id="address" placeholder="Your Address">
+<input type="text" id="receiver" placeholder="Receiver Name">
+<input type="text" id="subject" placeholder="Subject">
+<textarea id="message" rows="5" placeholder="Letter Message"></textarea>
+
+<button onclick="createLetter()">Generate Letter</button>
+
+<div id="output"></div>
+</div>
+
+<script>
+function createLetter(){
+    const today = new Date().toLocaleDateString();
+
+    const name = document.getElementById("name").value;
+    const address = document.getElementById("address").value;
+    const receiver = document.getElementById("receiver").value;
+    const subject = document.getElementById("subject").value;
+    const message = document.getElementById("message").value;
+
+    document.getElementById("output").innerText =
+`${today}
+
+From:
+${name}
+${address}
+
+To:
+${receiver}
+
+Subject: ${subject}
+
+Dear Sir/Madam,
+
+${message}
+
+Thank you.
+
+Yours sincerely,
+
+${name}`;
+}
+</script>
+
+</body>
+</html>
